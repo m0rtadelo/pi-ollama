@@ -5,8 +5,8 @@
 </p>
 
 [![npm](https://img.shields.io/npm/v/@jamesjfoong/pi-ollama?style=flat-square)](https://www.npmjs.com/package/@jamesjfoong/pi-ollama)
-[![CI](https://github.com/jamesjfoong/pi-ollama/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jamesjfoong/pi-ollama/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/jamesjfoong/pi-ollama?style=flat-square)](https://github.com/jamesjfoong/pi-ollama/releases)
+[![CI](https://github.com/m0rtadelo/pi-ollama/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/m0rtadelo/pi-ollama/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/m0rtadelo/pi-ollama?style=flat-square)](https://github.com/m0rtadelo/pi-ollama/releases)
 
 Auto-discover and register Ollama models in [pi](https://pi.dev) and `omp`. No manual `models.json` editing.
 
@@ -266,7 +266,7 @@ pi starts
 ## Uninstall
 
 ```bash
-pi remove git:github.com/jamesjfoong/pi-ollama
+pi remove git:github.com/m0rtadelo/pi-ollama
 ```
 
 ## Development
@@ -276,7 +276,7 @@ Want to hack on this or test local changes before contributing?
 **Quick test without installing:**
 
 ```bash
-git clone https://github.com/jamesjfoong/pi-ollama.git
+git clone https://github.com/m0rtadelo/pi-ollama.git
 cd pi-ollama
 npm install
 pi -e ./extensions/       # runs extension directly — no build step needed

@@ -5,7 +5,7 @@ Thank you for considering a contribution! This project keeps Ollama model manage
 ## Quick Start
 
 ```bash
-git clone https://github.com/jamesjfoong/pi-ollama.git
+git clone https://github.com/m0rtadelo/pi-ollama.git
 cd pi-ollama
 npm install
 ```

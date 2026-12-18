@@ -12,12 +12,12 @@
 	"license": "MIT",
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/jamesjfoong/pi-ollama.git"
+		"url": "git+https://github.com/m0rtadelo/pi-ollama.git"
 	},
 	"bugs": {
-		"url": "https://github.com/jamesjfoong/pi-ollama/issues"
+		"url": "https://github.com/m0rtadelo/pi-ollama/issues"
 	},
-	"homepage": "https://github.com/jamesjfoong/pi-ollama#readme",
+	"homepage": "https://github.com/m0rtadelo/pi-ollama#readme",
 	"author": "jamesjfoong",
 	"scripts": {
 		"format": "prettier --write .",
@@ -37,6 +37,6 @@
 		"extensions": [
 			"./extensions"
 		],
-		"image": "https://raw.githubusercontent.com/jamesjfoong/pi-ollama/main/assets/poster.png"
+		"image": "https://raw.githubusercontent.com/m0rtadelo/pi-ollama/main/assets/poster.png"
 	}
 }

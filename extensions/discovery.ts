@@ -159,21 +159,67 @@ async function enrichModel(config: OllamaConfig, modelId: string): Promise<Disco
 	const payload = (await response.json()) as {
 		capabilities?: string[];
 		model_info?: Record<string, unknown>;
+		parameters?: string;
+		thinking?: { values?: unknown[]; default?: unknown };
+		thinking_control?: unknown;
 	};
 
 	const capabilities = payload.capabilities || [];
 	const vision = capabilities.includes("vision");
 	const thinking = capabilities.includes("thinking");
 	const contextWindow = extractContextLength(payload.model_info || {});
+	const maxTokens = extractMaxTokens(payload.parameters) ?? Math.min(DEFAULT_MAX_TOKENS, contextWindow);
 
-	return {
+	const model: DiscoveredModel = {
 		id: modelId,
 		name: modelId,
 		reasoning: thinking,
 		input: vision ? ["text", "image"] : ["text"],
 		contextWindow,
-		maxTokens: Math.min(DEFAULT_MAX_TOKENS, contextWindow),
+		maxTokens,
 	};
+
+	applyStandardMetadata(model, payload);
+	return model;
+}
+
+/** Extract `num_predict` from the Modelfile-style `parameters` string. */
+export function extractMaxTokens(parameters: unknown): number | undefined {
+	if (typeof parameters !== "string") return undefined;
+	const match = /(?:^|\n)num_predict\s+(\d+)/.exec(parameters);
+	if (!match) return undefined;
+	const num = Number(match[1]);
+	return Number.isFinite(num) && num > 0 ? num : undefined;
+}
+
+/** Map Ollama-standard thinking values onto Pi thinking levels (identity). */
+const THINKING_LEVELS = ["off", "minimal", "low", "medium", "high", "xhigh", "max"] as const;
+
+/**
+ * Apply optional standard metadata from /api/show onto a discovered model:
+ * - `thinking: {values, default}` restricts which Pi levels are offered and
+ *   which effort value Pi sends for each (identity mapping for shared names).
+ * - `thinking_control: "chat-template"` means the server translates the
+ *   client's standard reasoning_effort itself, so Pi sends it as-is.
+ */
+export function applyStandardMetadata(
+	model: DiscoveredModel,
+	payload: { thinking?: { values?: unknown[]; default?: unknown }; thinking_control?: unknown },
+): void {
+	const values = payload.thinking?.values;
+	if (
+		Array.isArray(values) &&
+		values.every((v) => typeof v === "string") &&
+		(values as string[]).every((v) => (THINKING_LEVELS as readonly string[]).includes(v))
+	) {
+		const offered = values as string[];
+		model.thinkingLevelMap = Object.fromEntries(
+			THINKING_LEVELS.map((level) => [level, offered.includes(level) ? level : null]),
+		) as DiscoveredModel["thinkingLevelMap"];
+	}
+	if (payload.thinking_control === "chat-template") {
+		model.compat = { ...(model.compat ?? {}), supportsReasoningEffort: true };
+	}
 }
 
 async function normalizeAndEnrich(

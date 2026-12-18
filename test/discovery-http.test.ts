@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, it } from "node:test";
 import { unlink } from "node:fs/promises";
 import { CACHE_PATH } from "../extensions/constants";
 import { saveCache } from "../extensions/cache";
-import { discoverModels } from "../extensions/discovery";
+import { discoverModels, extractMaxTokens } from "../extensions/discovery";
 import type { OllamaConfig } from "../extensions/types";
 
 const BASE = "http://localhost:19999";
@@ -202,5 +202,62 @@ describe("discovery (HTTP)", () => {
 		assert.strictEqual(modelA.contextWindow, 131072);
 		assert.strictEqual(modelB.reasoning, true);
 		assert.strictEqual(modelB.contextWindow, 65536);
+	});
+
+	it("applies standard thinking levels, num_predict and thinking_control metadata", async () => {
+		mockFetchWith({
+			"/v1/models": () => json({ data: [{ id: "model-a", object: "model" }] }),
+			"/api/show": () =>
+				json({
+					capabilities: ["thinking", "vision"],
+					model_info: { "model-a.context_length": 131072 },
+					parameters: "num_ctx 131072\nnum_predict 131072",
+					thinking: { values: ["off", "low", "high", "xhigh"], default: "off" },
+					thinking_control: "chat-template",
+				}),
+		});
+
+		const result = await discoverModels(makeConfig());
+		const model = result.models[0];
+
+		assert.strictEqual(model.maxTokens, 131072);
+		assert.deepStrictEqual(model.thinkingLevelMap, {
+			off: "off",
+			minimal: null,
+			low: "low",
+			medium: null,
+			high: "high",
+			xhigh: "xhigh",
+			max: null,
+		});
+		assert.strictEqual(model.compat?.supportsReasoningEffort, true);
+	});
+
+	it("falls back to defaults when standard metadata is absent or malformed", async () => {
+		mockFetchWith({
+			"/v1/models": () => json({ data: [{ id: "model-a", object: "model" }] }),
+			"/api/show": () =>
+				json({
+					capabilities: ["thinking"],
+					model_info: { "model-a.context_length": 65536 },
+					parameters: "num_ctx 65536",
+					thinking: { values: ["banana"] },
+				}),
+		});
+
+		const result = await discoverModels(makeConfig());
+		const model = result.models[0];
+
+		assert.strictEqual(model.maxTokens, 16384);
+		assert.strictEqual(model.thinkingLevelMap, undefined);
+	});
+
+	it("extractMaxTokens parses the Modelfile parameters string", () => {
+		assert.strictEqual(extractMaxTokens("num_ctx 4096\nnum_predict 2048"), 2048);
+		assert.strictEqual(extractMaxTokens("num_predict 512"), 512);
+		assert.strictEqual(extractMaxTokens("num_ctx 4096"), undefined);
+		assert.strictEqual(extractMaxTokens("num_predict 0"), undefined);
+		assert.strictEqual(extractMaxTokens(42), undefined);
+		assert.strictEqual(extractMaxTokens(undefined), undefined);
 	});
 });

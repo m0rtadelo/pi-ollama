@@ -32,22 +32,25 @@ export default async function (pi: ExtensionAPI) {
 	}
 
 	// ---------------------------------------------------------------------------
-	// Background live discovery (non-blocking)
+	// Live discovery
+	//
+	// Awaited so Pi keeps the process alive long enough to register the
+	// provider in non-interactive modes (print / --list-models). The cache
+	// registration above keeps startup fast when the server is unreachable:
+	// discoverModels falls back to cache on failure.
 	// ---------------------------------------------------------------------------
-	(async () => {
-		try {
-			const discovery = await discoverModels(config);
-			registerProvider(pi, config, discovery);
-			log(
-				"info",
-				`${discovery.models.length} models from ${config.baseUrl} source=${discovery.source} enrichment=${discovery.enrichment.succeeded}/${discovery.enrichment.attempted}`,
-			);
-			startupError = null;
-		} catch (err) {
-			startupError = err instanceof Error ? err.message : String(err);
-			log("warn", `Discovery failed: ${startupError}`);
-		}
-	})();
+	try {
+		const discovery = await discoverModels(config);
+		registerProvider(pi, config, discovery);
+		log(
+			"info",
+			`${discovery.models.length} models from ${config.baseUrl} source=${discovery.source} enrichment=${discovery.enrichment.succeeded}/${discovery.enrichment.attempted}`,
+		);
+		startupError = null;
+	} catch (err) {
+		startupError = err instanceof Error ? err.message : String(err);
+		log("warn", `Discovery failed: ${startupError}`);
+	}
 
 	// ---------------------------------------------------------------------------
 	// Session start notification

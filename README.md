@@ -10,6 +10,14 @@ Whenever you `ollama pull` a new model, it shows up in `/model` automatically. N
 
 > **This is a personal fork** of [jamesjfoong/pi-ollama](https://github.com/jamesjfoong/pi-ollama). Beyond upstream behavior, it consumes Ollama-standard model metadata from `/api/show` (thinking levels, `num_predict` → max tokens, `thinking_control`), so it works against any Ollama-compatible server — custom inference proxies included — with zero per-model client configuration.
 
+## Designed to work with [llm](https://github.com/m0rtadelo/llm)
+
+The main goal of this fork is to pair with [`llm`](https://github.com/m0rtadelo/llm): a single-file, Ollama- and OpenAI-compatible inference proxy that orchestrates heterogeneous engines (llama.cpp builds, Basalt, Strata) behind one URL and exposes each model's capabilities as Ollama-standard metadata (`/api/show`: context, thinking levels, max tokens, vision).
+
+With that pairing, **pi needs zero per-model configuration**: the extension discovers everything from the server and pi inherits the server-defined capabilities (thinking modes, tokens, vision) automatically. Changing a model's capabilities is a server-side edit, not a client-side one.
+
+It also works perfectly with real Ollama or any other Ollama/OpenAI-compatible server or inference engine — the tuned defaults (port `9999`, standard-metadata consumption) just target `llm`.
+
 ## Install
 
 ```bash
@@ -255,7 +263,7 @@ pi starts
 
 ## Compatibility
 
-- **Local Ollama-compatible proxy** (`http://localhost:9999`, this fork's default) — works out of the box
+- **[llm](https://github.com/m0rtadelo/llm) proxy** (`http://localhost:9999`, this fork's default) — works out of the box; capabilities discovered from `/api/show`
 - **Local Ollama** (`http://localhost:11434`) — set `OLLAMA_BASE_URL` or use the `/ollama-setup` wizard preset
 - **Remote Ollama endpoints** (authenticated or unauthenticated) — set `OLLAMA_BASE_URL`
 - **OpenAI-compatible proxies** in front of Ollama — `OLLAMA_API=openai-completions`

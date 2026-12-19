@@ -4,8 +4,6 @@
   <img src="./assets/logo.jpeg" alt="PiOllama Plugins logo" width="240" />
 </p>
 
-[![CI](https://github.com/m0rtadelo/pi-ollama/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/m0rtadelo/pi-ollama/actions/workflows/ci.yml)
-
 Auto-discover and register Ollama models in [pi](https://pi.dev) and `omp`. No manual `models.json` editing.
 
 Whenever you `ollama pull` a new model, it shows up in `/model` automatically. No restart, no JSON editing.

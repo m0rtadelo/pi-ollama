@@ -4,26 +4,26 @@
   <img src="./assets/logo.jpeg" alt="PiOllama Plugins logo" width="240" />
 </p>
 
-[![npm](https://img.shields.io/npm/v/@jamesjfoong/pi-ollama?style=flat-square)](https://www.npmjs.com/package/@jamesjfoong/pi-ollama)
 [![CI](https://github.com/m0rtadelo/pi-ollama/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/m0rtadelo/pi-ollama/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/m0rtadelo/pi-ollama?style=flat-square)](https://github.com/m0rtadelo/pi-ollama/releases)
 
 Auto-discover and register Ollama models in [pi](https://pi.dev) and `omp`. No manual `models.json` editing.
 
 Whenever you `ollama pull` a new model, it shows up in `/model` automatically. No restart, no JSON editing.
+
+> **This is a personal fork** of [jamesjfoong/pi-ollama](https://github.com/jamesjfoong/pi-ollama). Beyond upstream behavior, it consumes Ollama-standard model metadata from `/api/show` (thinking levels, `num_predict` → max tokens, `thinking_control`), so it works against any Ollama-compatible server — custom inference proxies included — with zero per-model client configuration.
 
 <a href="https://github.com/sponsors/jamesjfoong" target="_blank"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink?style=flat-square&logo=github&logoColor=white" alt="GitHub Sponsors" /></a>
 
 ## Install
 
 ```bash
-pi install npm:@jamesjfoong/pi-ollama
+pi install git:github.com/m0rtadelo/pi-ollama
 ```
 
 Or test drive without installing:
 
 ```bash
-pi -e npm:@jamesjfoong/pi-ollama
+pi -e git:github.com/m0rtadelo/pi-ollama
 ```
 
 ### Use with `omp`
@@ -31,13 +31,13 @@ pi -e npm:@jamesjfoong/pi-ollama
 `omp` passes its arguments to `pi`, so the same package works with a local Ollama instance:
 
 ```bash
-omp -e npm:@jamesjfoong/pi-ollama
+omp -e git:github.com/m0rtadelo/pi-ollama
 ```
 
 For a one-shot prompt:
 
 ```bash
-omp -p -e npm:@jamesjfoong/pi-ollama --model ollama/<model-name> "<prompt>"
+omp -p -e git:github.com/m0rtadelo/pi-ollama --model ollama/<model-name> "<prompt>"
 ```
 
 Replace `<model-name>` with a model shown by `/model` or `ollama list`.

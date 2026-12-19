@@ -2,6 +2,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.0] - 2026-12-19
+
+### Added
+
+- Consume Ollama-standard model metadata from `/api/show`: `num_predict` → `maxTokens`, `thinking:{values}` → Pi thinking levels (validated against Pi's levels), `thinking_control: "chat-template"` → `compat.supportsReasoningEffort`.
+
+### Fixed
+
+- Await live discovery in the extension factory so non-interactive modes (`-p`, `--list-models`) register the provider before exiting.
+
+### Validated
+
+- Tested against a custom Ollama-compatible proxy with thinking metadata; `npm run typecheck`, `npm run test`, `npm run format:check` all pass.
+
 ## [1.0.3] - 2026-09-10
 
 ### Added

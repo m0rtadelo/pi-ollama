@@ -10,8 +10,6 @@ Whenever you `ollama pull` a new model, it shows up in `/model` automatically. N
 
 > **This is a personal fork** of [jamesjfoong/pi-ollama](https://github.com/jamesjfoong/pi-ollama). Beyond upstream behavior, it consumes Ollama-standard model metadata from `/api/show` (thinking levels, `num_predict` → max tokens, `thinking_control`), so it works against any Ollama-compatible server — custom inference proxies included — with zero per-model client configuration.
 
-<a href="https://github.com/sponsors/jamesjfoong" target="_blank"><img src="https://img.shields.io/badge/Sponsor-%E2%9D%A4-pink?style=flat-square&logo=github&logoColor=white" alt="GitHub Sponsors" /></a>
-
 ## Install
 
 ```bash

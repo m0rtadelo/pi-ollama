@@ -1,7 +1,7 @@
 # pi-ollama
 
 <p align="center">
-  <img src="./assets/logo.jpeg" alt="PiOllama Plugins logo" width="240" />
+  <img src="./assets/poster.png" alt="pi-ollama fork poster" width="640" />
 </p>
 
 Auto-discover and register Ollama models in [pi](https://pi.dev) and `omp`. No manual `models.json` editing.

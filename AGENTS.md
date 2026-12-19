@@ -6,12 +6,15 @@ Guidance for contributors and coding agents working on `pi-ollama`.
 
 Make Ollama model management in pi zero-maintenance by auto-discovering models and registering provider config dynamically.
 
+This is a personal fork of jamesjfoong/pi-ollama: beyond upstream behavior, it consumes Ollama-standard metadata from `/api/show` and targets any Ollama-compatible server (custom inference proxies), not just Ollama.
+
 ## Scope
 
 - Auto-discovery from OpenAI-compatible endpoint (`/v1/models`)
 - Fallback discovery from native Ollama endpoint (`/api/tags`)
 - Runtime commands (`/ollama-setup`, `/ollama-refresh`, `/ollama-status`)
 - Safe config persistence (`~/.pi/agent/pi-ollama.json`)
+- Standard-metadata consumption from `/api/show` (thinking levels, `num_predict`, `thinking_control`)
 
 ## Coding rules
 
@@ -23,9 +26,9 @@ Make Ollama model management in pi zero-maintenance by auto-discovering models a
 
 ## Release policy
 
-- Do **not** publish npm releases without explicit maintainer confirmation.
+- This fork is **not published to npm** (the `@jamesjfoong/pi-ollama` name belongs to upstream); distribute via `pi install git:` only.
 - Use git tags only after manual verification in real pi sessions.
-- Update `package.json` version and `README.md` install instructions before tagging.
+- Update `package.json` version and `CHANGELOG.md` before tagging so pi shows fork updates.
 
 ## Test checklist (manual)
 

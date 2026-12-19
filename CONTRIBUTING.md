@@ -1,5 +1,7 @@
 # Contributing to pi-ollama
 
+> **Note:** this repository is a personal fork of [jamesjfoong/pi-ollama](https://github.com/jamesjfoong/pi-ollama). Feature contributions belong upstream; here we carry integration fixes for Ollama-compatible proxies and standard-metadata consumption.
+
 Thank you for considering a contribution! This project keeps Ollama model management zero-maintenance for [pi](https://pi.dev) users.
 
 ## Quick Start

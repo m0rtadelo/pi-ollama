@@ -8,6 +8,8 @@ Auto-discover and register Ollama models in [pi](https://pi.dev) and `omp`. No m
 
 Whenever you `ollama pull` a new model, it shows up in `/model` automatically. No restart, no JSON editing.
 
+[![Buy Me A Coffee](https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png)](https://www.buymeacoffee.com/m0rtadelo)
+
 > **This is a personal fork** of [jamesjfoong/pi-ollama](https://github.com/jamesjfoong/pi-ollama). Beyond upstream behavior, it consumes Ollama-standard model metadata from `/api/show` (thinking levels, `num_predict` → max tokens, `thinking_control`), so it works against any Ollama-compatible server — custom inference proxies included — with zero per-model client configuration.
 
 ## Designed to work with [llm](https://github.com/m0rtadelo/llm)

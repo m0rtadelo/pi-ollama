@@ -168,7 +168,8 @@ async function enrichModel(config: OllamaConfig, modelId: string): Promise<Disco
 	const vision = capabilities.includes("vision");
 	const thinking = capabilities.includes("thinking");
 	const contextWindow = extractContextLength(payload.model_info || {});
-	const maxTokens = extractMaxTokens(payload.parameters) ?? Math.min(DEFAULT_MAX_TOKENS, contextWindow);
+	const maxTokens =
+		extractMaxTokens(payload.parameters) ?? Math.min(DEFAULT_MAX_TOKENS, contextWindow);
 
 	const model: DiscoveredModel = {
 		id: modelId,

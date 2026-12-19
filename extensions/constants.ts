@@ -25,7 +25,7 @@ export const DEFAULTS: Required<
 		| "modelOverrides"
 	>
 > = {
-	baseUrl: "http://localhost:11434",
+	baseUrl: "http://localhost:9999",
 	apiKey: "ollama",
 	api: "openai-completions",
 	compat: {

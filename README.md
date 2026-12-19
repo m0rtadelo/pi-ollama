@@ -153,16 +153,16 @@ Merge order is: Ollama discovery → `globalModelDefaults` → `modelOverridePat
 
 ### Environment variables
 
-| Variable               | Default                  | Description                                         |
-| ---------------------- | ------------------------ | --------------------------------------------------- |
-| `OLLAMA_BASE_URL`      | `http://localhost:11434` | Ollama API endpoint (`/v1` suffix is auto-stripped) |
-| `OLLAMA_API_KEY`       | `ollama`                 | API key or env-var name                             |
-| `OLLAMA_API_KEYS`      | _(none)_                 | Comma-separated key pool for rotation               |
-| `OLLAMA_API`           | `openai-completions`     | API type used by pi                                 |
-| `OLLAMA_FILTER`        | _(none)_                 | Regex to whitelist models (e.g. `llama\|qwen`)      |
-| `OLLAMA_CACHE_TTL_MS`  | `900000`                 | Cache TTL in milliseconds                           |
-| `OLLAMA_CACHE_TTL_MIN` | _(none)_                 | Cache TTL in minutes (used if `*_MS` not set)       |
-| `PI_OLLAMA_DEBUG`      | `0`                      | Enable verbose extension logs (`1` or `true`)       |
+| Variable               | Default                 | Description                                         |
+| ---------------------- | ----------------------- | --------------------------------------------------- |
+| `OLLAMA_BASE_URL`      | `http://localhost:9999` | Ollama API endpoint (`/v1` suffix is auto-stripped) |
+| `OLLAMA_API_KEY`       | `ollama`                | API key or env-var name                             |
+| `OLLAMA_API_KEYS`      | _(none)_                | Comma-separated key pool for rotation               |
+| `OLLAMA_API`           | `openai-completions`    | API type used by pi                                 |
+| `OLLAMA_FILTER`        | _(none)_                | Regex to whitelist models (e.g. `llama\|qwen`)      |
+| `OLLAMA_CACHE_TTL_MS`  | `900000`                | Cache TTL in milliseconds                           |
+| `OLLAMA_CACHE_TTL_MIN` | _(none)_                | Cache TTL in minutes (used if `*_MS` not set)       |
+| `PI_OLLAMA_DEBUG`      | `0`                     | Enable verbose extension logs (`1` or `true`)       |
 
 **Tip:** If you already have an `ollama` provider in `~/.pi/agent/models.json`, this extension reads `baseUrl`, `apiKey`, `api`, and `compat` from it as a fallback. You can remove the static `models` array from `models.json`.
 
@@ -255,7 +255,8 @@ pi starts
 
 ## Compatibility
 
-- **Local Ollama** (`http://localhost:11434`) — works out of the box
+- **Local Ollama-compatible proxy** (`http://localhost:9999`, this fork's default) — works out of the box
+- **Local Ollama** (`http://localhost:11434`) — set `OLLAMA_BASE_URL` or use the `/ollama-setup` wizard preset
 - **Remote Ollama endpoints** (authenticated or unauthenticated) — set `OLLAMA_BASE_URL`
 - **OpenAI-compatible proxies** in front of Ollama — `OLLAMA_API=openai-completions`
 

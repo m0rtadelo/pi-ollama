@@ -1,6 +1,6 @@
 {
 	"name": "@jamesjfoong/pi-ollama",
-	"version": "1.1.0",
+	"version": "1.1.1",
 	"description": "Auto-discover and register Ollama models in pi. No more manual models.json editing.",
 	"keywords": [
 		"pi-package",

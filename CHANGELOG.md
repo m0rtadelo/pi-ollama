@@ -2,6 +2,21 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.1.1] - 2026-12-19
+
+### Changed
+
+- Default `baseUrl` is now `http://localhost:9999` (the `llm` proxy port) instead of Ollama's `11434`. Real Ollama users: set `OLLAMA_BASE_URL` or use the `/ollama-setup` "Local Ollama" preset.
+
+### Added
+
+- README: "Designed to work with llm" section documenting the fork's main pairing and zero per-model configuration.
+- README hero image is now the fork poster (`assets/poster.png`).
+
+### Removed
+
+- `assets/logo.jpeg` (upstream-only asset, replaced by the poster).
+
 ## [1.1.0] - 2026-12-19
 
 ### Added
